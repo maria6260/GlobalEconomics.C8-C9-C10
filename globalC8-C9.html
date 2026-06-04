@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>C8 + C9 Probability Distribution Suite</title>
+
+<script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jstat/1.9.6/jstat.min.js"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:
+linear-gradient(
+135deg,
+#0f172a,
+#1e3a8a,
+#2563eb
+);
+
+color:white;
+min-height:100vh;
+padding:30px;
+}
+
+.container{
+max-width:1500px;
+margin:auto;
+}
+
+header{
+text-align:center;
+margin-bottom:40px;
+}
+
+header h1{
+font-size:3rem;
+margin-bottom:10px;
+}
+
+header p{
+opacity:.8;
+}
+
+.navbar{
+display:flex;
+justify-content:center;
+gap:20px;
+margin-bottom:30px;
+flex-wrap:wrap;
+}
+
+.navbar a{
+text-decoration:none;
+color:white;
+padding:12px 20px;
+border-radius:12px;
+background:rgba(255,255,255,.1);
+transition:.3s;
+}
+
+.navbar a:hover{
+background:rgba(255,255,255,.2);
+}
+
+.section-title{
+margin-bottom:20px;
+font-size:2rem;
+}
+
+.glass-card{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(16px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:24px;
+padding:25px;
+margin-bottom:25px;
+box-shadow:0 8px 30px rgba(0,0,0,.25);
+}
+
+.controls{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(300px,1fr));
+gap:20px;
+margin-bottom:25px;
+}
+
+.results-grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(350px,1fr));
+gap:20px;
+}
+
+select,
+input,
+textarea{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+font-size:1rem;
+margin-top:10px;
+}
+
+textarea{
+height:180px;
+resize:none;
+}
+
+button{
+margin-top:15px;
+padding:14px 25px;
+border:none;
+border-radius:14px;
+cursor:pointer;
+font-weight:600;
+
+background:
+linear-gradient(
+90deg,
+#38bdf8,
+#2563eb
+);
+
+color:white;
+transition:.3s;
+}
+
+button:hover{
+transform:translateY(-2px);
+}
+
+.graph{
+height:600px;
+background:white;
+border-radius:20px;
+overflow:hidden;
+}
+
+.result-card{
+text-align:center;
+padding:20px;
+}
+
+.result-card p{
+font-size:2rem;
+font-weight:bold;
+color:#38bdf8;
+}
+
+.ai-record a{
+color:#7dd3fc;
+}
+
+.divider{
+margin:60px 0;
+height:2px;
+background:
+linear-gradient(
+90deg,
+transparent,
+white,
+transparent
+);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+
+<h1>📊 Probability Distribution Suite</h1>
+
+<p>
+C8 PDF Visualizer + C9 Distribution Fitting Tool
+</p>
+
+</header>
+
+<nav class="navbar">
+
+<a href="#c8">
+C8 Visualizer
+</a>
+
+<a href="#c9">
+C9 Fitting Tool
+</a>
+
+</nav>
+
+<!-- ====================================================== -->
+<!-- C8 -->
+<!-- ====================================================== -->
+
+<section id="c8">
+
+<h2 class="section-title">
+📈 C8 Distribution Visualizer
+</h2>
+
+<div class="controls">
+
+<div class="glass-card">
+
+<h3>Distribution</h3>
+
+<select id="distribution">
+
+<option value="uniform">
+Uniform
+</option>
+
+<option value="triangular">
+Triangular
+</option>
+
+<option value="linear">
+Linear
+</option>
+
+<option value="piecewise">
+Piecewise
+</option>
+
+<option value="normal">
+Normal
+</option>
+
+</select>
+
+</div>
+
+<div class="glass-card">
+
+<h3>Parameters</h3>
+
+<div id="parameterContainer">
+
+</div>
+
+</div>
+
+<div class="glass-card">
+
+<h3>Probability Region</h3>
+
+<select id="probType">
+
+<option value="below">
+P(X ≤ a)
+</option>
+
+<option value="above">
+P(X ≥ a)
+</option>
+
+<option value="between">
+P(a ≤ X ≤ b)
+</option>
+
+</select>
+
+<input
+id="bound1"
+type="number"
+placeholder="a">
+
+<input
+id="bound2"
+type="number"
+placeholder="b">
+
+</div>
+
+</div>
+
+<div
+id="graph"
+class="graph">
+</div>
+
+<div class="glass-card result-card">
+
+<h2>Probability</h2>
+
+<p id="result">0</p>
+
+</div>
+
+</section>
+
+<div class="divider"></div>
+
+<!-- ====================================================== -->
+<!-- C9 -->
+<!-- ====================================================== -->
+
+<section id="c9">
+
+<h2 class="section-title">
+📉 C9 Distribution Fitting Tool
+</h2>
+
+<div class="glass-card">
+
+<h3>Dataset Input</h3>
+
+<textarea
+id="dataInput"
+placeholder="Paste values here...">
+</textarea>
+
+<input
+type="file"
+id="fileInput"
+accept=".csv,.txt">
+
+</div>
+
+<div class="glass-card">
+
+<h3>Select Distribution</h3>
+
+<select id="fitDistribution">
+
+<option value="uniform">
+Uniform
+</option>
+
+<option value="triangular">
+Triangular
+</option>
+
+<option value="linear">
+Linear
+</option>
+
+<option value="piecewise">
+Piecewise Uniform
+</option>
+
+<option value="normal">
+Normal
+</option>
+
+</select>
+
+<button id="fitButton">
+
+Fit Distribution
+
+</button>
+
+</div>
+
+<div class="results-grid">
+
+<div class="glass-card">
+
+<h3>Estimated Parameters</h3>
+
+<div id="parameters"></div>
+
+</div>
+
+<div class="glass-card">
+
+<h3>Interpretation</h3>
+
+<div id="interpretation"></div>
+
+</div>
+
+</div>
+
+<div class="glass-card">
+
+<h3>Histogram + PDF</h3>
+
+<div
+id="fitGraph"
+class="graph">
+</div>
+
+</div>
+
+</section>
+
+<div class="divider"></div>
+
+<!-- ====================================================== -->
+<!-- AI RECORD -->
+<!-- ====================================================== -->
+
+<section>
+
+<div class="glass-card ai-record">
+
+<h2>
+🤖 AI Development Record
+</h2>
+
+<p>
+This project was developed with AI assistance.
+</p>
+
+<ul>
+
+<li>
+<a href="#">
+ChatGPT Conversation - C8
+</a>
+</li>
+
+<li>
+<a href="#">
+ChatGPT Conversation - C9
+</a>
+</li>
+
+</ul>
+
+<p>
+
+Replace these links with your actual conversations before submission.
+
+</p>
+
+</div>
+
+</section>
+
+</div>
+
+<!-- Aquí enlazas ambos JS -->
+<script src="c8-script.js"></script>
+<script src="c9-script.js"></script>
+
+</body>
+</html>

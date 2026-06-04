@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>C8 Probability Distribution Visualizer</title>
+
+<link rel="stylesheet" href="globalC8.css">
+
+<script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jstat/1.9.6/jstat.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📊 Probability Distribution Visualizer</h1>
+
+<div class="controls">
+
+<select id="distribution">
+<option value="uniform">Uniform</option>
+<option value="triangular">Triangular</option>
+<option value="linear">Linear</option>
+<option value="piecewise">Piecewise</option>
+<option value="normal">Normal</option>
+</select>
+
+<div id="parameterContainer"></div>
+
+<div class="probability-box">
+
+<h3>Probability Region</h3>
+
+<select id="probType">
+<option value="below">P(X ≤ a)</option>
+<option value="above">P(X ≥ a)</option>
+<option value="between">P(a ≤ X ≤ b)</option>
+</select>
+
+<input type="number" id="bound1" placeholder="a">
+<input type="number" id="bound2" placeholder="b">
+
+</div>
+
+</div>
+
+<div id="graph"></div>
+
+<div class="result-card">
+<h2>Probability</h2>
+<p id="result">0</p>
+</div>
+
+<div class="ai-record">
+<h2>AI Development Record</h2>
+<p>
+Include links to your ChatGPT conversations here.
+</p>
+<ul>
+<li><a href="#" target="_blank">Conversation 1</a></li>
+</ul>
+</div>
+
+</div>
+
+<script src="globalC8.js"></script>
+
+</body>
+</html>
